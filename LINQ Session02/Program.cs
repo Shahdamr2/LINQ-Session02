@@ -211,16 +211,23 @@ namespace LINQ_Session02
             #endregion
             #region Question15
 
-            var productDictionary = ProductList.ToDictionary(p => p.ProductID,p => p);
+            //var productDictionary = ProductList.ToDictionary(p => p.ProductID,p => p);
 
-            if (productDictionary.TryGetValue(18, out var product))
-            {
-                Console.WriteLine($"{product.ProductName} - {product.UnitPrice}");
-            }
-            else
-            {
-                Console.WriteLine("Product not found");
-            }
+            //if (productDictionary.TryGetValue(18, out var product))
+            //{
+            //    Console.WriteLine($"{product.ProductName} - {product.UnitPrice}");
+            //}
+            //else
+            //{
+            //    Console.WriteLine("Product not found");
+            //}
+
+            #endregion
+            #region Question16
+
+            var result = ProductList.First(p => p.UnitPrice > 50);
+
+            Console.WriteLine($"{result.ProductName} - {result.UnitPrice}");
 
             #endregion
         }

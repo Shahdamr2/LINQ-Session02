@@ -43,8 +43,17 @@ namespace LINQ_Session02
             //}
             #endregion
             #region Question04
-            
-            var result = ProductList.Where(p => p.Category == "Seafood").All(p => p.UnitsInStock > 0);
+
+            //var result = ProductList.Where(p => p.Category == "Seafood").All(p => p.UnitsInStock > 0);
+
+            //Console.WriteLine(result);
+
+            #endregion
+            #region Question05
+
+            int[] ids = { 3, 9, 13, 18 };
+
+            var result = ids.Contains(9);
 
             Console.WriteLine(result);
 

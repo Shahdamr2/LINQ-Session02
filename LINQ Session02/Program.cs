@@ -35,12 +35,19 @@ namespace LINQ_Session02
             //}
             #endregion
             #region Question03
-            var result = ProductList.OrderBy(p => p.UnitPrice).TakeWhile(p => p.UnitPrice < 25);
+            //var result = ProductList.OrderBy(p => p.UnitPrice).TakeWhile(p => p.UnitPrice < 25);
 
-            foreach (var product in result)
-            {
-                Console.WriteLine($"{product.ProductName} - {product.UnitPrice}");
-            }
+            //foreach (var product in result)
+            //{
+            //    Console.WriteLine($"{product.ProductName} - {product.UnitPrice}");
+            //}
+            #endregion
+            #region Question04
+            
+            var result = ProductList.Where(p => p.Category == "Seafood").All(p => p.UnitsInStock > 0);
+
+            Console.WriteLine(result);
+
             #endregion
         }
     }

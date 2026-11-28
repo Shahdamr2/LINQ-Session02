@@ -159,9 +159,18 @@ namespace LINQ_Session02
             #endregion
             #region Question10
 
-            var result = ProductList.Sum(p => p.UnitsInStock);
+            //var result = ProductList.Sum(p => p.UnitsInStock);
 
-            Console.WriteLine(result);
+            //Console.WriteLine(result);
+
+            #endregion
+            #region Question11
+
+            var cheapest = ProductList.Min(p => p.UnitPrice);
+            var expensive = ProductList.Max(p => p.UnitPrice);
+
+            Console.WriteLine($"Cheapest Price: {cheapest}");
+            Console.WriteLine($"Most Expensive Price: {expensive}");
 
             #endregion
         }

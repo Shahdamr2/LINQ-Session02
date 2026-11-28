@@ -60,11 +60,30 @@ namespace LINQ_Session02
             #endregion
             #region Question06
 
-            var result = ProductList.GroupBy(p => p.Category);
+            //var result = ProductList.GroupBy(p => p.Category);
+
+            //foreach (var group in result)
+            //{
+            //    Console.WriteLine($"{group.Key} - {group.Count()}");
+            //}
+
+            #endregion
+            #region Question07
+
+            var result = ProductList.GroupBy(p => p.Category).Select(g => new
+                {
+                    Category = g.Key,
+                    ProductNames = g.Select(p => p.ProductName)
+                });
 
             foreach (var group in result)
             {
-                Console.WriteLine($"{group.Key} - {group.Count()}");
+                Console.WriteLine(group.Category);
+
+                foreach (var name in group.ProductNames)
+                {
+                    Console.WriteLine($"  {name}");
+                }
             }
 
             #endregion

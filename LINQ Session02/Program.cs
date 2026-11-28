@@ -225,9 +225,23 @@ namespace LINQ_Session02
             #endregion
             #region Question16
 
-            var result = ProductList.First(p => p.UnitPrice > 50);
+            //var result = ProductList.First(p => p.UnitPrice > 50);
 
-            Console.WriteLine($"{result.ProductName} - {result.UnitPrice}");
+            //Console.WriteLine($"{result.ProductName} - {result.UnitPrice}");
+
+            #endregion
+            #region Question17
+
+            var result = ProductList.FirstOrDefault(p => p.UnitPrice > 500);
+
+            if (result != null)
+            {
+                Console.WriteLine(result.ProductName);
+            }
+            else
+            {
+                Console.WriteLine("No product found");
+            }
 
             #endregion
         }

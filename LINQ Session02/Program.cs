@@ -18,12 +18,19 @@
                 new { ProductID = 10, ProductName = "Lobster", Category = "Seafood", UnitPrice = 90, UnitsInStock = 12 }
             };
             #region Question01
-            var result = ProductList.OrderByDescending(p => p.UnitPrice).Take(3);
-            foreach(var product in result)
+            //var result = ProductList.OrderByDescending(p => p.UnitPrice).Take(3);
+            //foreach(var product in result)
+            //{
+            //    Console.WriteLine($"{product.ProductName} - {product.UnitPrice}");
+            //}
+
+            #endregion
+            #region Question02
+            var result = ProductList.Skip(5).Take(5);
+            foreach (var product in result)
             {
                 Console.WriteLine($"{product.ProductName} - {product.UnitPrice}");
             }
-
             #endregion
         }
     }

@@ -246,7 +246,17 @@ namespace LINQ_Session02
             #endregion
             #region Question18
 
-            var result = Enumerable.Range(1, 10).Select(n => 7 * n);
+            //var result = Enumerable.Range(1, 10).Select(n => 7 * n);
+
+            //foreach (var number in result)
+            //{
+            //    Console.WriteLine(number);
+            //}
+
+            #endregion
+            #region Question19
+
+            var result = Enumerable.Range(1, 30).Where(n => n % 2 == 0);
 
             foreach (var number in result)
             {

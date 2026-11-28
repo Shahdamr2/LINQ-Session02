@@ -1,4 +1,6 @@
-﻿namespace LINQ_Session02
+﻿using System.Reflection.Metadata;
+
+namespace LINQ_Session02
 {
     internal class Program
     {
@@ -26,7 +28,15 @@
 
             #endregion
             #region Question02
-            var result = ProductList.Skip(5).Take(5);
+            //var result = ProductList.Skip(5).Take(5);
+            //foreach (var product in result)
+            //{
+            //    Console.WriteLine($"{product.ProductName} - {product.UnitPrice}");
+            //}
+            #endregion
+            #region Question03
+            var result = ProductList.OrderBy(p => p.UnitPrice).TakeWhile(p => p.UnitPrice < 25);
+
             foreach (var product in result)
             {
                 Console.WriteLine($"{product.ProductName} - {product.UnitPrice}");

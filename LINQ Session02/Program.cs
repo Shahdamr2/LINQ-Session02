@@ -19,6 +19,47 @@ namespace LINQ_Session02
                 new { ProductID = 9, ProductName = "Tea", Category = "Beverages", UnitPrice = 35, UnitsInStock = 30 },
                 new { ProductID = 10, ProductName = "Lobster", Category = "Seafood", UnitPrice = 90, UnitsInStock = 12 }
             };
+
+            var customers = new[]
+            {
+                new
+                {
+                    CompanyName = "Company A",
+                    Country = "Egypt",
+                    Orders = new[]
+                    {
+                        new { OrderValue = 1000 },
+                        new { OrderValue = 500 }
+                    }
+                },
+                new
+                {
+                    CompanyName = "Company B",
+                    Country = "Egypt",
+                    Orders = new[]
+                    {
+                        new { OrderValue = 2000 }
+                    }
+                },
+                new
+                {
+                    CompanyName = "Company C",
+                    Country = "USA",
+                    Orders = new[]
+                    {
+                        new { OrderValue = 3000 }
+                    }
+                },
+                new
+                {
+                    CompanyName = "Company D",
+                    Country = "UK",
+                    Orders = new[]
+                    {
+                        new { OrderValue = 1500 }
+                    }
+                }
+            };
             #region Question01
             //var result = ProductList.OrderByDescending(p => p.UnitPrice).Take(3);
             //foreach(var product in result)
@@ -89,11 +130,30 @@ namespace LINQ_Session02
             #endregion
             #region Question08
 
-            var result = ProductList.GroupBy(p => p.Category).Where(g => g.Count() > 3).Select(g => g.Key);
+            //var result = ProductList.GroupBy(p => p.Category).Where(g => g.Count() > 3).Select(g => g.Key);
 
-            foreach (var category in result)
+            //foreach (var category in result)
+            //{
+            //    Console.WriteLine(category);
+            //}
+
+            #endregion
+            #region Question09
+
+            var result =
+                from c in customers
+                group c by c.Country into countryGroup
+                select new
+                {
+                    Country = countryGroup.Key,
+                    Count = countryGroup.Count(),
+                    TotalOrderValue = countryGroup.Sum(c => c.Orders.Sum(o => o.OrderValue))
+                };
+
+            foreach (var item in result)
             {
-                Console.WriteLine(category);
+                Console.WriteLine(
+                    $"{item.Country} - Count: {item.Count} - Total: {item.TotalOrderValue}");
             }
 
             #endregion

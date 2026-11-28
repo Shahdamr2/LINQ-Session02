@@ -232,15 +232,25 @@ namespace LINQ_Session02
             #endregion
             #region Question17
 
-            var result = ProductList.FirstOrDefault(p => p.UnitPrice > 500);
+            //var result = ProductList.FirstOrDefault(p => p.UnitPrice > 500);
 
-            if (result != null)
+            //if (result != null)
+            //{
+            //    Console.WriteLine(result.ProductName);
+            //}
+            //else
+            //{
+            //    Console.WriteLine("No product found");
+            //}
+
+            #endregion
+            #region Question18
+
+            var result = Enumerable.Range(1, 10).Select(n => 7 * n);
+
+            foreach (var number in result)
             {
-                Console.WriteLine(result.ProductName);
-            }
-            else
-            {
-                Console.WriteLine("No product found");
+                Console.WriteLine(number);
             }
 
             #endregion

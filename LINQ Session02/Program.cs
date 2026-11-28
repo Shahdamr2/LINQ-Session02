@@ -198,14 +198,28 @@ namespace LINQ_Session02
             #endregion
             #region Question14
 
-            string[] list1 = { "Germany", "France", "UK", "Spain" };
-            string[] list2 = { "france", "SPAIN", "Italy" };
+            //string[] list1 = { "Germany", "France", "UK", "Spain" };
+            //string[] list2 = { "france", "SPAIN", "Italy" };
 
-            var result = list1.Except(list2,StringComparer.OrdinalIgnoreCase);
+            //var result = list1.Except(list2,StringComparer.OrdinalIgnoreCase);
 
-            foreach (var country in result)
+            //foreach (var country in result)
+            //{
+            //    Console.WriteLine(country);
+            //}
+
+            #endregion
+            #region Question15
+
+            var productDictionary = ProductList.ToDictionary(p => p.ProductID,p => p);
+
+            if (productDictionary.TryGetValue(18, out var product))
             {
-                Console.WriteLine(country);
+                Console.WriteLine($"{product.ProductName} - {product.UnitPrice}");
+            }
+            else
+            {
+                Console.WriteLine("Product not found");
             }
 
             #endregion

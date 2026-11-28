@@ -166,11 +166,21 @@ namespace LINQ_Session02
             #endregion
             #region Question11
 
-            var cheapest = ProductList.Min(p => p.UnitPrice);
-            var expensive = ProductList.Max(p => p.UnitPrice);
+            //var cheapest = ProductList.Min(p => p.UnitPrice);
+            //var expensive = ProductList.Max(p => p.UnitPrice);
 
-            Console.WriteLine($"Cheapest Price: {cheapest}");
-            Console.WriteLine($"Most Expensive Price: {expensive}");
+            //Console.WriteLine($"Cheapest Price: {cheapest}");
+            //Console.WriteLine($"Most Expensive Price: {expensive}");
+
+            #endregion
+            #region Question12
+
+            var result = ProductList.Select(p => p.Category).Distinct();
+
+            foreach (var category in result)
+            {
+                Console.WriteLine(category);
+            }
 
             #endregion
         }

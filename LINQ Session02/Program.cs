@@ -70,20 +70,30 @@ namespace LINQ_Session02
             #endregion
             #region Question07
 
-            var result = ProductList.GroupBy(p => p.Category).Select(g => new
-                {
-                    Category = g.Key,
-                    ProductNames = g.Select(p => p.ProductName)
-                });
+            //var result = ProductList.GroupBy(p => p.Category).Select(g => new
+            //    {
+            //        Category = g.Key,
+            //        ProductNames = g.Select(p => p.ProductName)
+            //    });
 
-            foreach (var group in result)
+            //foreach (var group in result)
+            //{
+            //    Console.WriteLine(group.Category);
+
+            //    foreach (var name in group.ProductNames)
+            //    {
+            //        Console.WriteLine($"  {name}");
+            //    }
+            //}
+
+            #endregion
+            #region Question08
+
+            var result = ProductList.GroupBy(p => p.Category).Where(g => g.Count() > 3).Select(g => g.Key);
+
+            foreach (var category in result)
             {
-                Console.WriteLine(group.Category);
-
-                foreach (var name in group.ProductNames)
-                {
-                    Console.WriteLine($"  {name}");
-                }
+                Console.WriteLine(category);
             }
 
             #endregion

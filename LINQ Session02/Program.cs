@@ -266,15 +266,25 @@ namespace LINQ_Session02
             #endregion
             #region Question20
 
-            var productNames = ProductList.Take(3).Select(p => p.ProductName);
+            //var productNames = ProductList.Take(3).Select(p => p.ProductName);
 
-            var companyNames = customers.Take(3).Select(c => c.CompanyName);
+            //var companyNames = customers.Take(3).Select(c => c.CompanyName);
 
-            var result = productNames.Concat(companyNames);
+            //var result = productNames.Concat(companyNames);
 
-            foreach (var name in result)
+            //foreach (var name in result)
+            //{
+            //    Console.WriteLine(name);
+            //}
+
+            #endregion
+            #region Question21
+
+            var result = ProductList.Zip(customers, (p, c) =>$"{p.ProductName} sold to {c.CompanyName}");
+
+            foreach (var item in result)
             {
-                Console.WriteLine(name);
+                Console.WriteLine(item);
             }
 
             #endregion

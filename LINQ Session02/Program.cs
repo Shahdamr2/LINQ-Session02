@@ -140,21 +140,28 @@ namespace LINQ_Session02
             #endregion
             #region Question09
 
-            var result =
-                from c in customers
-                group c by c.Country into countryGroup
-                select new
-                {
-                    Country = countryGroup.Key,
-                    Count = countryGroup.Count(),
-                    TotalOrderValue = countryGroup.Sum(c => c.Orders.Sum(o => o.OrderValue))
-                };
+            //var result =
+            //    from c in customers
+            //    group c by c.Country into countryGroup
+            //    select new
+            //    {
+            //        Country = countryGroup.Key,
+            //        Count = countryGroup.Count(),
+            //        TotalOrderValue = countryGroup.Sum(c => c.Orders.Sum(o => o.OrderValue))
+            //    };
 
-            foreach (var item in result)
-            {
-                Console.WriteLine(
-                    $"{item.Country} - Count: {item.Count} - Total: {item.TotalOrderValue}");
-            }
+            //foreach (var item in result)
+            //{
+            //    Console.WriteLine(
+            //        $"{item.Country} - Count: {item.Count} - Total: {item.TotalOrderValue}");
+            //}
+
+            #endregion
+            #region Question10
+
+            var result = ProductList.Sum(p => p.UnitsInStock);
+
+            Console.WriteLine(result);
 
             #endregion
         }

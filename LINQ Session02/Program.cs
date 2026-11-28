@@ -51,11 +51,21 @@ namespace LINQ_Session02
             #endregion
             #region Question05
 
-            int[] ids = { 3, 9, 13, 18 };
+            //int[] ids = { 3, 9, 13, 18 };
 
-            var result = ids.Contains(9);
+            //var result = ids.Contains(9);
 
-            Console.WriteLine(result);
+            //Console.WriteLine(result);
+
+            #endregion
+            #region Question06
+
+            var result = ProductList.GroupBy(p => p.Category);
+
+            foreach (var group in result)
+            {
+                Console.WriteLine($"{group.Key} - {group.Count()}");
+            }
 
             #endregion
         }

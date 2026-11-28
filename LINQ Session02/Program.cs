@@ -256,11 +256,25 @@ namespace LINQ_Session02
             #endregion
             #region Question19
 
-            var result = Enumerable.Range(1, 30).Where(n => n % 2 == 0);
+            //var result = Enumerable.Range(1, 30).Where(n => n % 2 == 0);
 
-            foreach (var number in result)
+            //foreach (var number in result)
+            //{
+            //    Console.WriteLine(number);
+            //}
+
+            #endregion
+            #region Question20
+
+            var productNames = ProductList.Take(3).Select(p => p.ProductName);
+
+            var companyNames = customers.Take(3).Select(c => c.CompanyName);
+
+            var result = productNames.Concat(companyNames);
+
+            foreach (var name in result)
             {
-                Console.WriteLine(number);
+                Console.WriteLine(name);
             }
 
             #endregion

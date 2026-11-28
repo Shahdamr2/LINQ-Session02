@@ -4,7 +4,27 @@
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            var ProductList = new[]
+            {
+                new { ProductID = 1, ProductName = "Salmon", Category = "Seafood", UnitPrice = 25, UnitsInStock = 40 },
+                new { ProductID = 2, ProductName = "Mustard", Category = "Condiments", UnitPrice = 18, UnitsInStock = 33 },
+                new { ProductID = 3, ProductName = "Chai", Category = "Beverages", UnitPrice = 30, UnitsInStock = 20 },
+                new { ProductID = 4, ProductName = "Crab", Category = "Seafood", UnitPrice = 60, UnitsInStock = 0 },
+                new { ProductID = 5, ProductName = "Olive Oil", Category = "Condiments", UnitPrice = 45, UnitsInStock = 15 },
+                new { ProductID = 6, ProductName = "Coffee", Category = "Beverages", UnitPrice = 80, UnitsInStock = 50 },
+                new { ProductID = 7, ProductName = "Tuna", Category = "Seafood", UnitPrice = 55, UnitsInStock = 25 },
+                new { ProductID = 8, ProductName = "Sugar", Category = "Condiments", UnitPrice = 10, UnitsInStock = 100 },
+                new { ProductID = 9, ProductName = "Tea", Category = "Beverages", UnitPrice = 35, UnitsInStock = 30 },
+                new { ProductID = 10, ProductName = "Lobster", Category = "Seafood", UnitPrice = 90, UnitsInStock = 12 }
+            };
+            #region Question01
+            var result = ProductList.OrderByDescending(p => p.UnitPrice).Take(3);
+            foreach(var product in result)
+            {
+                Console.WriteLine($"{product.ProductName} - {product.UnitPrice}");
+            }
+
+            #endregion
         }
     }
 }
